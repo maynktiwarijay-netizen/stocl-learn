@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>StockLearn - Calculators</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR START -->
+
+   <nav class="navbar navbar-inverse">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.html">
+                StockLearn
+            </a>
+        </div>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="basic.html">Basics</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li class="active"><a href="calculators.html">Calculators</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+
+    <!-- NAVBAR END -->
+
+
+    <div class="container">
+
+        <h1 class="text-center">
+            Stock Market Calculators
+        </h1>
+
+        <p class="text-center">
+            Calculate your stock market profit and loss.
+        </p>
+
+        <hr>
+
+
+        <!-- PROFIT AND LOSS CALCULATOR -->
+
+        <div class="panel panel-primary">
+
+            <div class="panel-heading">
+                <h3>Profit & Loss Calculator</h3>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="form-group">
+
+                    <label>Buying Price:</label>
+
+                    <input type="number" id="buy"
+                    class="form-control" placeholder="Enter buying price">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Selling Price:</label>
+
+                    <input type="number" id="sell"
+                    class="form-control" placeholder="Enter selling price">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Quantity:</label>
+
+                    <input type="number" id="quantity"
+                    class="form-control" placeholder="Enter quantity">
+
+                </div>
+
+
+                <button class="btn btn-primary"
+                onclick="calculate()">
+
+                    Calculate Profit/Loss
+
+                </button>
+
+
+                <h3 id="result"></h3>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- PERCENTAGE CALCULATOR -->
+
+        <div class="panel panel-success">
+
+            <div class="panel-heading">
+                <h3>Percentage Gain/Loss Calculator</h3>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="form-group">
+
+                    <label>Buying Price:</label>
+
+                    <input type="number" id="buyPercent"
+                    class="form-control" placeholder="Enter buying price">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Selling Price:</label>
+
+                    <input type="number" id="sellPercent"
+                    class="form-control" placeholder="Enter selling price">
+
+                </div>
+
+
+                <button class="btn btn-success"
+                onclick="calculatePercent()">
+
+                    Calculate Percentage
+
+                </button>
+
+
+                <h3 id="percentResult"></h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT START -->
+
+    <script>
+
+        // PROFIT AND LOSS CALCULATOR
+
+        function calculate() {
+
+            var buy = parseFloat(
+                document.getElementById("buy").value
+            );
+
+            var sell = parseFloat(
+                document.getElementById("sell").value
+            );
+
+            var quantity = parseFloat(
+                document.getElementById("quantity").value
+            );
+
+
+            if (isNaN(buy) || isNaN(sell) ||
+                isNaN(quantity) || buy <= 0 ||
+                sell < 0 || quantity <= 0) {
+
+                document.getElementById("result").innerHTML =
+                    "Please enter valid values.";
+
+                return;
+
+            }
+
+
+            var profit = (sell - buy) * quantity;
+
+
+            if (profit > 0) {
+
+                document.getElementById("result").innerHTML =
+                    "Your Profit is: ₹" + profit.toFixed(2);
+
+            }
+
+            else if (profit < 0) {
+
+                document.getElementById("result").innerHTML =
+                    "Your Loss is: ₹" + Math.abs(profit).toFixed(2);
+
+            }
+
+            else {
+
+                document.getElementById("result").innerHTML =
+                    "No Profit No Loss.";
+
+            }
+
+        }
+
+
+
+        // PERCENTAGE GAIN/LOSS CALCULATOR
+
+        function calculatePercent() {
+
+            var buy = parseFloat(
+                document.getElementById("buyPercent").value
+            );
+
+            var sell = parseFloat(
+                document.getElementById("sellPercent").value
+            );
+
+
+            if (isNaN(buy) || isNaN(sell) ||
+                buy <= 0 || sell < 0) {
+
+                document.getElementById("percentResult").innerHTML =
+                    "Please enter valid values.";
+
+                return;
+
+            }
+
+
+            var percentage = ((sell - buy) / buy) * 100;
+
+
+            document.getElementById("percentResult").innerHTML =
+                "Gain/Loss: " + percentage.toFixed(2) + "%";
+
+        }
+
+    </script>
+
+    <!-- JAVASCRIPT END -->
+     
+
+</body>
+
+</html>
